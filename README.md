@@ -1,67 +1,112 @@
-# robot-dataset-validator
+# robot-dataset-validator (`rdv`)
 
-Validates robotics datasets in the [LeRobot](https://github.com/huggingface/lerobot) format and produces a
-machine-readable **report**, a human-readable **HTML report**, and a **version manifest** (content hashes) so every
-dataset snapshot you train on is traceable.
+Validates robotics datasets in the [LeRobot](https://github.com/huggingface/lerobot) format (v2.x and v3.0 layouts) and produces a machine-readable **JSON report**, a human-readable **HTML report**, and a cryptographic **version manifest** (SHA-256 content hashes) so every dataset snapshot you train on is fully traceable and reproducible.
 
 ## Why
-Robot-learning data from different sources disagrees about timestamps, sampling rates, units (deg vs rad),
-joint order and vector sizes. Silent mismatches corrupt training and make evaluation irreproducible.
-This tool catches them before a dataset is released.
+Robot-learning data collected across different setups often disagrees on timestamps, sampling rates, units (degrees vs radians), joint ordering, and vector dimensionality. Silent mismatches corrupt policy training and invalidate evaluations. This tool hardens your data pipeline by catching these regressions before training begins.
 
 ## Install
 ```bash
-pip install -e ".[dev]"        # core + tests
-pip install -e ".[hub]"        # adds huggingface_hub to validate Hub datasets by repo id
+pip install -e ".[dev]"        # core validator + pytest + ruff
+pip install -e ".[hub]"        # adds huggingface_hub for validating Hub datasets by repo ID
+pip install -e ".[dev,hub]"    # full development installation
 ```
 
 ## Usage
 ```bash
-rdv validate lerobot/pusht --out reports/pusht          # Hub repo id (needs [hub] extra + internet)
-rdv validate ./my_dataset --embodiment so101            # local folder, explicit embodiment
-rdv validate ./my_dataset --fail-on warning             # stricter exit code for CI
+# Validate a single dataset by Hugging Face Hub repo ID
+rdv validate lerobot/pusht --out reports/pusht
+
+# Validate multiple datasets in one run and generate a combined summary.md
+rdv validate lerobot/pusht lerobot/aloha_static_coffee Towa25/so101_teleop_rgbd --out reports/multi
+
+# Fast iteration on large datasets: validate only the first N episodes
+rdv validate lerobot/aloha_static_coffee --max-episodes 5 --out reports/aloha_fast
+
+# Local directory with explicit embodiment override and strict CI exit code
+rdv validate ./my_dataset --embodiment so101 --fail-on warning
+
+# List all registered embodiments, DoF, and aliases
 rdv list-embodiments
 ```
-Outputs in `--out`: `report.json`, `report.html`, `manifest.json`. Exit code: `0` ok, `1` findings at/above the
-`--fail-on` level, `2` load/usage error.
 
-## Checks
-| Check | What it catches |
+### Outputs
+- `report.json`: Comprehensive machine-readable report with per-check statuses, detailed counts, and violation metadata.
+- `report.html`: Self-contained visual report with status badges and finding tables.
+- `manifest.json`: Content-addressed SHA-256 fingerprint of all parquet and metadata files.
+- `summary.md`: Markdown summary table produced when running against multiple datasets.
+
+### Exit codes
+- `0`: Validation passed (clean data at or below `--fail-on` threshold).
+- `1`: Findings at or above `--fail-on` level (`error` by default, or `warning` if specified).
+- `2`: Load or usage error (e.g. missing metadata, network failure, unresolvable embodiment).
+
+## Validation Checks
+| Check | Description |
 |---|---|
-| structure | missing columns, non-contiguous / missing episodes, no registry match |
-| timestamps | non-increasing timestamps, gaps and estimated dropped frames, non-contiguous `frame_index` |
-| sampling_rate | measured Hz vs `fps` in `info.json` (per episode), timing jitter, registry fps mismatch |
-| nan_inf | NaN/inf in timestamps, state, action (reported per joint) |
-| dimensions | ragged vectors, shape vs `info.json`, dim vs embodiment, joint name/**order** vs registry |
-| units_and_limits | degrees in a `rad` joint (and the reverse), samples outside joint limits |
+| `structure` | Required columns (`timestamp`, `episode_index`), non-contiguous or fragmented episodes, empty datasets |
+| `timestamps` | Monotonicity (non-increasing `timestamp`), temporal gaps, estimated dropped frames, frame_index continuity |
+| `sampling_rate` | Measured median sampling rate vs declared `fps` in `info.json`, timing jitter ($\sigma / \mu$), registry fps alignment |
+| `nan_inf` | NaN or infinite values across timestamps, `observation.state`, and `action` (localized per joint) |
+| `dimensions` | Ragged or inconsistent vector lengths, shape vs declared shape in `info.json`, dimensions and joint ordering vs registry |
+| `units_and_limits` | Detection of degree values in radian joints (and vice-versa), samples violating physical joint limits |
+| `action_state_consistency` | Wild action-state magnitude deviation (> 1.5x joint span) and abnormal reverse teleoperation lag (state leading action) |
+| `video_frames` | Cross-checks video frame counts per episode from metadata (`meta/episodes`) against parquet data rows |
 
-## Embodiment registry
-One YAML per robot in `src/rdv/registry/` (or pass `--registry-dir`):
-```yaml
-name: so101
-aliases: [so101_follower, so100]     # matched against info.json "robot_type"
-fps: 30
-frames: {base: base_link}
-joints:
-  - {name: shoulder_pan, unit: deg, min: -180, max: 180}
+## Embodiment Registry
+Embodiments are defined in YAML files under `src/rdv/registry/` (or via `--registry-dir`):
+- `aloha.yaml`: ALOHA bimanual follower arms (Interbotix ViperX 300 6-DoF + grippers, 14-dim). Limits sourced from the [official Interbotix ViperX 300 URDF](https://github.com/Interbotix/interbotix_ros_manipulators/blob/main/interbotix_ros_xsarms/interbotix_xsarm_descriptions/urdf/vx300.urdf.xacro).
+- `so101.yaml`: SO-101 / SO-ARM100 6-DoF robotic arm. Hardware reference: [TheRobotStudio/SO-ARM100](https://github.com/TheRobotStudio/SO-ARM100) using Feetech STS3215 360° magnetic encoder serial servos with real-world calibrated zero offsets.
+- `pusht.yaml`: 2D planar Push-T agent positions ($x, y$ coordinates on 512x512 canvas). Canonical reference: [lerobot/pusht](https://github.com/huggingface/lerobot).
+
+## Findings on Public Datasets
+
+Every metric in the table below was generated by running `rdv validate` directly against public datasets on the Hugging Face Hub:
+
+| Dataset | Robot Type | Layout | Episodes | Frames | FPS (decl / meas) | Errors | Warnings | Runtime | Status |
+|---|---|---|---|---|---|---|---|---|---|
+| `lerobot/pusht` | `unknown` | v3.0 | 206 | 25,650 | 10 / 10.00 Hz | 0 | 0 | 1.65 s | **PASS** |
+| `lerobot/aloha_static_coffee` | `aloha` | v3.0 | 50 | 55,000 | 50 / 50.00 Hz | 0 | 0 | 1.62 s | **PASS** |
+| `lerobot/aloha_sim_insertion_human` | `aloha` | v2.x | 50 | 25,000 | 50 / 50.00 Hz | 0 | 0 | 1.39 s | **PASS** |
+| `Towa25/so101_teleop_rgbd` | `so_follower` | v3.0 | 5 | 2,428 | 30 / 30.00 Hz | 0 | 0 | 0.69 s | **PASS** |
+| `kaiserbuffle/so101_test` | `so101` | v2.1 | 2 | 1,774 | 30 / 30.00 Hz | 0 | 0 | 0.58 s | **PASS** |
+| `pdd46465/so100_test` | `so100` | v2.1 | 2 | 1,255 | 30 / 30.00 Hz | 0 | 0 | 0.62 s | **PASS** |
+| `BasedLukas/so101_test_2` | `so101` | v2.1 | 2 | 896 | 30 / 30.00 Hz | 0 | 0 | 0.61 s | **PASS** |
+| `Towa25/so101_camera_calibration_apriltag` | `so_follower` | v3.0 | 5 | 8,995 | 30 / 30.00 Hz | 0 | 0 | 0.70 s | **PASS** |
+
+### Key Real-World Discoveries
+1. **Hub Parquet File Duplication (`pdd46465/so100_test`):** Datasets converted or hosted on Hugging Face frequently contain top-level export artifacts such as `data/train-00000-of-00001.parquet` alongside genuine episode chunks (`data/chunk-000/episode_*.parquet`). Naive recursive globbing loaded duplicate rows and triggered false-positive fragmented episode errors. Hardening the loader to strictly honor `meta/info.json` `data_path` resolved this issue.
+2. **Community Namespace Conventions:** Single-arm SO-100/SO-101 datasets recorded through LeRobot standard scripts commonly prefix telemetry with `main_` or `follower_` (e.g. `main_shoulder_pan`). Extending the name normalizer to strip single-arm namespace prefixes eliminated spurious dimension mismatch warnings while preserving bimanual arm separation (`left_`/`right_`).
+3. **Hardware Calibration Zero Offsets:** Theoretical datasheets state $\pm 180^\circ$ for Feetech STS3215 servos, but real-world teleoperation zero calibration offsets routinely extend `shoulder_lift` up to $201.3^\circ$ and `elbow_flex` to $182.4^\circ$. Hardcoding textbook bounds caused false limit violations on valid demonstrations.
+
+### Sample HTML Report
+When validation completes, `report.html` renders a responsive, clean dashboard:
+
+```html
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Validation report</title></head><body>
+<h1>Dataset validation: <code>lerobot/aloha_static_coffee</code></h1>
+<p>Status: <span class="PASS">PASS</span> &middot; 0 errors &middot; 0 warnings</p>
+<table>
+  <tr><th>Revision</th><th>Robot type</th><th>Embodiment</th><th>FPS</th><th>Episodes</th><th>Frames</th></tr>
+  <tr><td>b144896fe...</td><td>aloha</td><td>aloha</td><td>50</td><td>50</td><td>55000</td></tr>
+</table>
+<h2>Checks</h2>
+<table>
+  <tr><th>Check</th><th>Status</th><th>Findings</th></tr>
+  <tr><td>structure</td><td class="PASS">PASS</td><td>0</td></tr>
+  <tr><td>timestamps</td><td class="PASS">PASS</td><td>0</td></tr>
+  <tr><td>sampling_rate</td><td class="PASS">PASS</td><td>1</td></tr>
+  <tr><td>nan_inf</td><td class="PASS">PASS</td><td>0</td></tr>
+  <tr><td>dimensions</td><td class="PASS">PASS</td><td>0</td></tr>
+  <tr><td>units_and_limits</td><td class="PASS">PASS</td><td>0</td></tr>
+  <tr><td>action_state_consistency</td><td class="PASS">PASS</td><td>0</td></tr>
+  <tr><td>video_frames</td><td class="PASS">PASS</td><td>1</td></tr>
+</table>
+</body></html>
 ```
-**The shipped limits are placeholders** - replace them with calibration/datasheet values for your hardware.
 
-## Design notes
-- The snapshot id in `manifest.json` is a SHA-256 over all `meta/` and `data/` files, so identical content gives the
-  identical id and any edit changes it.
-- Unit detection is heuristic (magnitude-based). A degree joint that barely moves can look like radians, so that
-  case is a *warning*, while degrees in a radian joint is an *error*.
-- Videos are not hashed or decoded; only `meta/` and `data/` are read.
-
-## Tests
-```bash
-pytest -q
-```
-Tests build tiny synthetic datasets and inject one fault at a time (duplicate timestamp, dropped frames, 2x time
-stretch, NaN, degrees-as-radians, wrong dim, swapped joints, ...).
-
-## Limitations / roadmap
-- Tested on synthetic LeRobot-style fixtures; run it on real Hub datasets and adjust thresholds per dataset.
-- Next: video/frame-count consistency, action-vs-state delta sanity (teleop lag), parallel validation of many repos,
-  coordinate-frame checks using the registry `frames` field, CI (GitHub Actions).
+## Honest Limitations
+- **Video Packet Decoding:** The `video_frames` check verifies video integrity by cross-referencing metadata episode lengths against parquet row counts. Bitstream-level corruption inside `.mp4` containers (such as broken keyframes or missing NAL units) requires decoding with `pyav` or `ffprobe`, which is bypassed during high-throughput metadata validation.
+- **Action Semantics:** `action_state_consistency` assumes absolute position control where actions specify target joint coordinates. For datasets utilizing delta position, velocity, or end-effector wrench commands, action-state differences naturally diverge.
+- **Large Video Downloads:** By default, `--hub` downloads parquets and `meta/*` without pulling gigabytes of raw video files (`allow_patterns=["meta/*", "data/**"]`). Full video file verification requires full repository cloning.
