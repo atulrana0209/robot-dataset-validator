@@ -1,6 +1,6 @@
 {
   "validator_version": "0.1.0",
-  "generated_at": "2026-11-27T05:32:53+00:00",
+  "generated_at": "2026-11-27T05:43:10+00:00",
   "dataset": {
     "source": "BasedLukas/so101_test_2",
     "revision": "4b76a398dcfd85aa888f354c514946fd448061d9",
@@ -18,7 +18,7 @@
     "status": "PASS",
     "errors": 0,
     "warnings": 0,
-    "infos": 1
+    "infos": 2
   },
   "checks": {
     "structure": {
@@ -44,6 +44,14 @@
     "units_and_limits": {
       "status": "PASS",
       "findings": 0
+    },
+    "action_state_consistency": {
+      "status": "PASS",
+      "findings": 0
+    },
+    "video_frames": {
+      "status": "PASS",
+      "findings": 1
     }
   },
   "findings": [
@@ -56,6 +64,19 @@
         "measured_hz": 30.000028610256777,
         "declared_hz": 30,
         "jitter": 9.939741870725532e-06
+      }
+    },
+    {
+      "check": "video_frames",
+      "severity": "info",
+      "message": "Video metadata frame counts match parquet data rows across 2 episodes",
+      "episode": null,
+      "details": {
+        "video_keys": [
+          "observation.images.laptop",
+          "observation.images.phone"
+        ],
+        "episodes_checked": 2
       }
     }
   ]

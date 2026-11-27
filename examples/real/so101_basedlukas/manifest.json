@@ -3,7 +3,7 @@
   "snapshot_id": "ab16a71ded9be9496ce10c9152d9b15df5c379123ceb6adc0496adf969f42700",
   "source": "BasedLukas/so101_test_2",
   "hub_revision": "4b76a398dcfd85aa888f354c514946fd448061d9",
-  "generated_at": "2026-11-27T05:32:53+00:00",
+  "generated_at": "2026-11-27T05:43:10+00:00",
   "validator_version": "0.1.0",
   "robot_type": "so101",
   "fps": 30,
@@ -17,7 +17,7 @@
     "status": "PASS",
     "errors": 0,
     "warnings": 0,
-    "infos": 1
+    "infos": 2
   },
   "files": {
     "meta/episodes.jsonl": {

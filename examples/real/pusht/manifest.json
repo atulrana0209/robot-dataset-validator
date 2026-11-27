@@ -3,7 +3,7 @@
   "snapshot_id": "ce34720b0b921b4a4918039d26fd746570037c679eff6ec2e79d34a981f820ff",
   "source": "lerobot/pusht",
   "hub_revision": "7628202a2180972f291ba1bc6723834921e72c19",
-  "generated_at": "2026-11-27T05:32:41+00:00",
+  "generated_at": "2026-11-27T05:42:58+00:00",
   "validator_version": "0.1.0",
   "robot_type": "unknown",
   "fps": 10,
@@ -17,7 +17,7 @@
     "status": "PASS",
     "errors": 0,
     "warnings": 0,
-    "infos": 1
+    "infos": 2
   },
   "files": {
     "meta/episodes/chunk-000/file-000.parquet": {

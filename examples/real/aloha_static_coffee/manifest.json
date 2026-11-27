@@ -3,7 +3,7 @@
   "snapshot_id": "d3fd4723da392a2e31e7c0b191cb5f3a800a54369e2669d1b3594ce2c9ae4913",
   "source": "lerobot/aloha_static_coffee",
   "hub_revision": "b144896feb1f37398a862927b22cd3abdf005a6b",
-  "generated_at": "2026-11-27T05:32:43+00:00",
+  "generated_at": "2026-11-27T05:43:01+00:00",
   "validator_version": "0.1.0",
   "robot_type": "aloha",
   "fps": 50,
@@ -17,7 +17,7 @@
     "status": "PASS",
     "errors": 0,
     "warnings": 0,
-    "infos": 1
+    "infos": 2
   },
   "files": {
     "meta/episodes/chunk-000/file-000.parquet": {

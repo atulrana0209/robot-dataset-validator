@@ -1,6 +1,6 @@
 {
   "validator_version": "0.1.0",
-  "generated_at": "2026-11-27T05:32:43+00:00",
+  "generated_at": "2026-11-27T05:43:01+00:00",
   "dataset": {
     "source": "lerobot/aloha_static_coffee",
     "revision": "b144896feb1f37398a862927b22cd3abdf005a6b",
@@ -18,7 +18,7 @@
     "status": "PASS",
     "errors": 0,
     "warnings": 0,
-    "infos": 1
+    "infos": 2
   },
   "checks": {
     "structure": {
@@ -44,6 +44,14 @@
     "units_and_limits": {
       "status": "PASS",
       "findings": 0
+    },
+    "action_state_consistency": {
+      "status": "PASS",
+      "findings": 0
+    },
+    "video_frames": {
+      "status": "PASS",
+      "findings": 1
     }
   },
   "findings": [
@@ -56,6 +64,21 @@
         "measured_hz": 50.000047683761295,
         "declared_hz": 50,
         "jitter": 2.5770519486030567e-05
+      }
+    },
+    {
+      "check": "video_frames",
+      "severity": "info",
+      "message": "Video metadata frame counts match parquet data rows across 50 episodes",
+      "episode": null,
+      "details": {
+        "video_keys": [
+          "observation.images.cam_high",
+          "observation.images.cam_left_wrist",
+          "observation.images.cam_low",
+          "observation.images.cam_right_wrist"
+        ],
+        "episodes_checked": 50
       }
     }
   ]

@@ -1,6 +1,6 @@
 {
   "validator_version": "0.1.0",
-  "generated_at": "2026-11-27T05:32:46+00:00",
+  "generated_at": "2026-11-27T05:43:02+00:00",
   "dataset": {
     "source": "Towa25/so101_teleop_rgbd",
     "revision": "fd361001b02dd845ffa59f65b92af07da1c7cb66",
@@ -18,7 +18,7 @@
     "status": "PASS",
     "errors": 0,
     "warnings": 0,
-    "infos": 1
+    "infos": 2
   },
   "checks": {
     "structure": {
@@ -44,6 +44,14 @@
     "units_and_limits": {
       "status": "PASS",
       "findings": 0
+    },
+    "action_state_consistency": {
+      "status": "PASS",
+      "findings": 0
+    },
+    "video_frames": {
+      "status": "PASS",
+      "findings": 1
     }
   },
   "findings": [
@@ -56,6 +64,21 @@
         "measured_hz": 30.000028610256777,
         "declared_hz": 30,
         "jitter": 1.2113712472421615e-05
+      }
+    },
+    {
+      "check": "video_frames",
+      "severity": "info",
+      "message": "Video metadata frame counts match parquet data rows across 5 episodes",
+      "episode": null,
+      "details": {
+        "video_keys": [
+          "observation.images.overhead",
+          "observation.images.overhead_depth",
+          "observation.images.wrist",
+          "observation.images.wrist_depth"
+        ],
+        "episodes_checked": 5
       }
     }
   ]

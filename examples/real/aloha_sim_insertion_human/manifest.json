@@ -3,7 +3,7 @@
   "snapshot_id": "a0574fad610448e1bd230f389034849684dda02b383488ddf4bf9061697e9ff2",
   "source": "lerobot/aloha_sim_insertion_human",
   "hub_revision": "cc571a3c661df81b566dbfde3d5c1e85fcdf7884",
-  "generated_at": "2026-11-27T05:20:55+00:00",
+  "generated_at": "2026-11-27T05:43:13+00:00",
   "validator_version": "0.1.0",
   "robot_type": "aloha",
   "fps": 50,
@@ -11,13 +11,13 @@
   "frames": 25000,
   "embodiment": {
     "name": "aloha",
-    "registry_sha256": "63811cf688af4565f073cf1f9402e1b0e9342668bd630c35ca6cd9426d82e29c"
+    "registry_sha256": "529e2a4685af9b9b92d7afc821543406431ac283b8a598fa00feec301d49f451"
   },
   "validation": {
     "status": "PASS",
     "errors": 0,
     "warnings": 0,
-    "infos": 1
+    "infos": 2
   },
   "files": {
     "meta/episodes/chunk-000/file-000.parquet": {

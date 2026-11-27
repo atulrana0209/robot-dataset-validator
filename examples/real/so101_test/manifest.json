@@ -3,7 +3,7 @@
   "snapshot_id": "514028362bf40be5378246bdef631d42e15ac11c20c32b59e913d4fb766f06da",
   "source": "kaiserbuffle/so101_test",
   "hub_revision": "5653f25f955d42aea22de9d70d05acf0e50148f6",
-  "generated_at": "2026-11-27T05:32:48+00:00",
+  "generated_at": "2026-11-27T05:43:04+00:00",
   "validator_version": "0.1.0",
   "robot_type": "so101",
   "fps": 30,
@@ -17,7 +17,7 @@
     "status": "PASS",
     "errors": 0,
     "warnings": 0,
-    "infos": 1
+    "infos": 2
   },
   "files": {
     "meta/episodes.jsonl": {

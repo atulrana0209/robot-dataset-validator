@@ -1,12 +1,19 @@
-<!doctype html><html><head><meta charset="utf-8"><title>Validation report</title><style>body{font-family:system-ui,sans-serif;margin:2rem;max-width:980px;color:#1a1a1a}
-table{border-collapse:collapse;width:100%;margin:1rem 0}td,th{border:1px solid #ddd;padding:6px 10px;text-align:left;font-size:14px}
-th{background:#f4f4f4}.PASS{color:#0a7d2c;font-weight:600}.WARN{color:#b36b00;font-weight:600}.FAIL{color:#b00020;font-weight:600}
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Validation report</title><style>body{font-family:system-ui,sans-serif;margin:2rem;max-width:980px;color:#1a1a1a}
+table{border-collapse:collapse;width:100%;margin:1rem 0}
+td,th{border:1px solid #ddd;padding:6px 10px;text-align:left;font-size:14px}
+th{background:#f4f4f4}
+.PASS{color:#0a7d2c;font-weight:600}.WARN{color:#b36b00;font-weight:600}.FAIL{color:#b00020;font-weight:600}
 .error{color:#b00020}.warning{color:#b36b00}.info{color:#555}code{background:#f4f4f4;padding:1px 4px}</style></head><body>
 <h1>Dataset validation: <code>kaiserbuffle/so101_test</code></h1>
-<p>Status: <span class="PASS">PASS</span> &middot; 0 errors &middot; 0 warnings</p>
+<p>Status: <span class="PASS">PASS</span> &middot;
+0 errors &middot; 0 warnings</p>
 <table><tr><th>Revision</th><th>Robot type</th><th>Embodiment</th><th>FPS</th><th>Episodes</th><th>Frames</th></tr>
-<tr><td>5653f25f955d42aea22de9d70d05acf0e50148f6</td><td>so101</td><td>so101</td><td>30</td><td>2</td><td>1774</td></tr></table>
-<h2>Checks</h2><table><tr><th>Check</th><th>Status</th><th>Findings</th></tr><tr><td>structure</td><td class='PASS'>PASS</td><td>0</td></tr><tr><td>timestamps</td><td class='PASS'>PASS</td><td>0</td></tr><tr><td>sampling_rate</td><td class='PASS'>PASS</td><td>1</td></tr><tr><td>nan_inf</td><td class='PASS'>PASS</td><td>0</td></tr><tr><td>dimensions</td><td class='PASS'>PASS</td><td>0</td></tr><tr><td>units_and_limits</td><td class='PASS'>PASS</td><td>0</td></tr></table>
-<h2>Findings</h2><table><tr><th>Severity</th><th>Check</th><th>Episode</th><th>Message</th></tr><tr><td class='info'>info</td><td>sampling_rate</td><td></td><td>Measured 30.00 Hz (declared 30 Hz)</td></tr></table>
-<p style="color:#777;font-size:12px">Generated 2026-11-27T05:32:48+00:00 by robot-dataset-validator 0.1.0</p>
+<tr><td>5653f25f955d42aea22de9d70d05acf0e50148f6</td><td>so101</td><td>so101</td>
+<td>30</td><td>2</td><td>1774</td></tr></table>
+<h2>Checks</h2><table><tr><th>Check</th><th>Status</th><th>Findings</th></tr><tr><td>structure</td><td class='PASS'>PASS</td><td>0</td></tr><tr><td>timestamps</td><td class='PASS'>PASS</td><td>0</td></tr><tr><td>sampling_rate</td><td class='PASS'>PASS</td><td>1</td></tr><tr><td>nan_inf</td><td class='PASS'>PASS</td><td>0</td></tr><tr><td>dimensions</td><td class='PASS'>PASS</td><td>0</td></tr><tr><td>units_and_limits</td><td class='PASS'>PASS</td><td>0</td></tr><tr><td>action_state_consistency</td><td class='PASS'>PASS</td><td>0</td></tr><tr><td>video_frames</td><td class='PASS'>PASS</td><td>1</td></tr></table>
+<h2>Findings</h2><table><tr><th>Severity</th><th>Check</th><th>Episode</th><th>Message</th></tr><tr><td class='info'>info</td><td>sampling_rate</td><td></td><td>Measured 30.00 Hz (declared 30 Hz)</td></tr><tr><td class='info'>info</td><td>video_frames</td><td></td><td>Video metadata frame counts match parquet data rows across 2 episodes</td></tr></table>
+<p style="color:#777;font-size:12px">
+Generated 2026-11-27T05:43:04+00:00 by robot-dataset-validator 0.1.0
+</p>
 </body></html>

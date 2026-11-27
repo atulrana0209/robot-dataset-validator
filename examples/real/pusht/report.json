@@ -1,6 +1,6 @@
 {
   "validator_version": "0.1.0",
-  "generated_at": "2026-11-27T05:32:41+00:00",
+  "generated_at": "2026-11-27T05:42:58+00:00",
   "dataset": {
     "source": "lerobot/pusht",
     "revision": "7628202a2180972f291ba1bc6723834921e72c19",
@@ -18,7 +18,7 @@
     "status": "PASS",
     "errors": 0,
     "warnings": 0,
-    "infos": 1
+    "infos": 2
   },
   "checks": {
     "structure": {
@@ -44,6 +44,14 @@
     "units_and_limits": {
       "status": "PASS",
       "findings": 0
+    },
+    "action_state_consistency": {
+      "status": "PASS",
+      "findings": 0
+    },
+    "video_frames": {
+      "status": "PASS",
+      "findings": 1
     }
   },
   "findings": [
@@ -56,6 +64,18 @@
         "measured_hz": 10.000009536752259,
         "declared_hz": 10,
         "jitter": 3.200087297925681e-06
+      }
+    },
+    {
+      "check": "video_frames",
+      "severity": "info",
+      "message": "Video metadata frame counts match parquet data rows across 206 episodes",
+      "episode": null,
+      "details": {
+        "video_keys": [
+          "observation.image"
+        ],
+        "episodes_checked": 206
       }
     }
   ]

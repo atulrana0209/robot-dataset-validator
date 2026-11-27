@@ -1,6 +1,6 @@
 {
   "validator_version": "0.1.0",
-  "generated_at": "2026-11-27T05:20:55+00:00",
+  "generated_at": "2026-11-27T05:43:13+00:00",
   "dataset": {
     "source": "lerobot/aloha_sim_insertion_human",
     "revision": "cc571a3c661df81b566dbfde3d5c1e85fcdf7884",
@@ -18,7 +18,7 @@
     "status": "PASS",
     "errors": 0,
     "warnings": 0,
-    "infos": 1
+    "infos": 2
   },
   "checks": {
     "structure": {
@@ -44,6 +44,14 @@
     "units_and_limits": {
       "status": "PASS",
       "findings": 0
+    },
+    "action_state_consistency": {
+      "status": "PASS",
+      "findings": 0
+    },
+    "video_frames": {
+      "status": "PASS",
+      "findings": 1
     }
   },
   "findings": [
@@ -56,6 +64,18 @@
         "measured_hz": 50.000047683761295,
         "declared_hz": 50,
         "jitter": 1.1140635529239804e-05
+      }
+    },
+    {
+      "check": "video_frames",
+      "severity": "info",
+      "message": "Video metadata frame counts match parquet data rows across 50 episodes",
+      "episode": null,
+      "details": {
+        "video_keys": [
+          "observation.images.top"
+        ],
+        "episodes_checked": 50
       }
     }
   ]

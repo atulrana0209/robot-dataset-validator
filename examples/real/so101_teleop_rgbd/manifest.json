@@ -3,7 +3,7 @@
   "snapshot_id": "ad71229f4d1b63af3d8ea5ea75e7d2e2b4845af0b60e6ab18ccd119306ad5d85",
   "source": "Towa25/so101_teleop_rgbd",
   "hub_revision": "fd361001b02dd845ffa59f65b92af07da1c7cb66",
-  "generated_at": "2026-11-27T05:32:46+00:00",
+  "generated_at": "2026-11-27T05:43:02+00:00",
   "validator_version": "0.1.0",
   "robot_type": "so_follower",
   "fps": 30,
@@ -17,7 +17,7 @@
     "status": "PASS",
     "errors": 0,
     "warnings": 0,
-    "infos": 1
+    "infos": 2
   },
   "files": {
     "meta/episodes/chunk-000/file-000.parquet": {

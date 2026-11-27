@@ -3,7 +3,7 @@
   "snapshot_id": "ed6cbf138c12434798f1ebd4d41585db75d19aae55c1a19f45baee28a115e591",
   "source": "Towa25/so101_camera_calibration_apriltag",
   "hub_revision": "b84479b7271aef39b0be1bd6e9979a0882412960",
-  "generated_at": "2026-11-27T05:32:52+00:00",
+  "generated_at": "2026-11-27T05:43:08+00:00",
   "validator_version": "0.1.0",
   "robot_type": "so_follower",
   "fps": 30,
@@ -17,7 +17,7 @@
     "status": "PASS",
     "errors": 0,
     "warnings": 0,
-    "infos": 1
+    "infos": 2
   },
   "files": {
     "meta/episodes/chunk-000/file-000.parquet": {
