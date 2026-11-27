@@ -1,0 +1,22 @@
+# NOTE: limits are PLACEHOLDERS (+/- pi). Replace with the real joint limits.
+name: aloha
+description: ALOHA bimanual setup, 2 x 7 (6 arm joints + gripper), 14-dim state/action
+aliases: [aloha_static, aloha_mobile, aloha2]
+fps: 50
+frames:
+  base: world
+joints:
+  - {name: left_waist,         unit: rad, min: -3.14159, max: 3.14159}
+  - {name: left_shoulder,      unit: rad, min: -3.14159, max: 3.14159}
+  - {name: left_elbow,         unit: rad, min: -3.14159, max: 3.14159}
+  - {name: left_forearm_roll,  unit: rad, min: -3.14159, max: 3.14159}
+  - {name: left_wrist_angle,   unit: rad, min: -3.14159, max: 3.14159}
+  - {name: left_wrist_rotate,  unit: rad, min: -3.14159, max: 3.14159}
+  - {name: left_gripper,       unit: rad, min: -3.14159, max: 3.14159}
+  - {name: right_waist,        unit: rad, min: -3.14159, max: 3.14159}
+  - {name: right_shoulder,     unit: rad, min: -3.14159, max: 3.14159}
+  - {name: right_elbow,        unit: rad, min: -3.14159, max: 3.14159}
+  - {name: right_forearm_roll, unit: rad, min: -3.14159, max: 3.14159}
+  - {name: right_wrist_angle,  unit: rad, min: -3.14159, max: 3.14159}
+  - {name: right_wrist_rotate, unit: rad, min: -3.14159, max: 3.14159}
+  - {name: right_gripper,      unit: rad, min: -3.14159, max: 3.14159}

@@ -1,0 +1,383 @@
+{
+  "validator_version": "0.1.0",
+  "generated_at": "2026-11-27T05:05:26+00:00",
+  "dataset": {
+    "source": "/tmp/demo_bad",
+    "revision": null,
+    "robot_type": "aloha",
+    "fps": 50,
+    "frames": 318,
+    "episodes": 4
+  },
+  "embodiment": {
+    "name": "aloha",
+    "dof": 14,
+    "registry_file": "/home/claude/robot-dataset-validator/src/rdv/registry/aloha.yaml"
+  },
+  "summary": {
+    "status": "FAIL",
+    "errors": 30,
+    "warnings": 2,
+    "infos": 1
+  },
+  "checks": {
+    "structure": {
+      "status": "PASS",
+      "findings": 0
+    },
+    "timestamps": {
+      "status": "FAIL",
+      "findings": 3
+    },
+    "sampling_rate": {
+      "status": "PASS",
+      "findings": 1
+    },
+    "nan_inf": {
+      "status": "FAIL",
+      "findings": 1
+    },
+    "dimensions": {
+      "status": "PASS",
+      "findings": 0
+    },
+    "units_and_limits": {
+      "status": "FAIL",
+      "findings": 28
+    }
+  },
+  "findings": [
+    {
+      "check": "timestamps",
+      "severity": "error",
+      "message": "Episode 0: 1 non-increasing timestamp step(s)",
+      "episode": 0,
+      "details": {
+        "first_bad_rows": [
+          29
+        ]
+      }
+    },
+    {
+      "check": "timestamps",
+      "severity": "warning",
+      "message": "Episode 1: 1 gap(s), ~2 dropped frame(s)",
+      "episode": 1,
+      "details": {
+        "largest_gap_s": 0.059999942779541016,
+        "expected_dt_s": 0.02
+      }
+    },
+    {
+      "check": "timestamps",
+      "severity": "warning",
+      "message": "Episode 1: frame_index is not contiguous (+1 steps)",
+      "episode": 1,
+      "details": {
+        "bad_steps": 1
+      }
+    },
+    {
+      "check": "sampling_rate",
+      "severity": "info",
+      "message": "Measured 50.00 Hz (declared 50 Hz)",
+      "episode": null,
+      "details": {
+        "measured_hz": 50.000047683761295,
+        "declared_hz": 50,
+        "jitter": 0.126026089218459
+      }
+    },
+    {
+      "check": "nan_inf",
+      "severity": "error",
+      "message": "'action' has 1 NaN/inf value(s) in episodes [2]",
+      "episode": null,
+      "details": {
+        "per_joint": {
+          "left_forearm_roll": 1
+        }
+      }
+    },
+    {
+      "check": "units",
+      "severity": "error",
+      "message": "'observation.state' joint 'left_waist' is declared rad but max|x|=90.0: values look like DEGREES",
+      "episode": null,
+      "details": {
+        "max_abs": 89.9961881848866,
+        "registry_unit": "rad"
+      }
+    },
+    {
+      "check": "units",
+      "severity": "error",
+      "message": "'observation.state' joint 'left_shoulder' is declared rad but max|x|=90.0: values look like DEGREES",
+      "episode": null,
+      "details": {
+        "max_abs": 89.9961881848866,
+        "registry_unit": "rad"
+      }
+    },
+    {
+      "check": "units",
+      "severity": "error",
+      "message": "'observation.state' joint 'left_elbow' is declared rad but max|x|=81.8: values look like DEGREES",
+      "episode": null,
+      "details": {
+        "max_abs": 81.83676841431135,
+        "registry_unit": "rad"
+      }
+    },
+    {
+      "check": "units",
+      "severity": "error",
+      "message": "'observation.state' joint 'left_forearm_roll' is declared rad but max|x|=89.2: values look like DEGREES",
+      "episode": null,
+      "details": {
+        "max_abs": 89.21244339470402,
+        "registry_unit": "rad"
+      }
+    },
+    {
+      "check": "units",
+      "severity": "error",
+      "message": "'observation.state' joint 'left_wrist_angle' is declared rad but max|x|=90.0: values look like DEGREES",
+      "episode": null,
+      "details": {
+        "max_abs": 89.9973932697022,
+        "registry_unit": "rad"
+      }
+    },
+    {
+      "check": "units",
+      "severity": "error",
+      "message": "'observation.state' joint 'left_wrist_rotate' is declared rad but max|x|=86.3: values look like DEGREES",
+      "episode": null,
+      "details": {
+        "max_abs": 86.30318471968246,
+        "registry_unit": "rad"
+      }
+    },
+    {
+      "check": "units",
+      "severity": "error",
+      "message": "'observation.state' joint 'left_gripper' is declared rad but max|x|=86.6: values look like DEGREES",
+      "episode": null,
+      "details": {
+        "max_abs": 86.6431109434113,
+        "registry_unit": "rad"
+      }
+    },
+    {
+      "check": "units",
+      "severity": "error",
+      "message": "'observation.state' joint 'right_waist' is declared rad but max|x|=90.0: values look like DEGREES",
+      "episode": null,
+      "details": {
+        "max_abs": 89.998370072087,
+        "registry_unit": "rad"
+      }
+    },
+    {
+      "check": "units",
+      "severity": "error",
+      "message": "'observation.state' joint 'right_shoulder' is declared rad but max|x|=89.0: values look like DEGREES",
+      "episode": null,
+      "details": {
+        "max_abs": 89.04224219610435,
+        "registry_unit": "rad"
+      }
+    },
+    {
+      "check": "units",
+      "severity": "error",
+      "message": "'observation.state' joint 'right_elbow' is declared rad but max|x|=82.3: values look like DEGREES",
+      "episode": null,
+      "details": {
+        "max_abs": 82.33961603749025,
+        "registry_unit": "rad"
+      }
+    },
+    {
+      "check": "units",
+      "severity": "error",
+      "message": "'observation.state' joint 'right_forearm_roll' is declared rad but max|x|=90.0: values look like DEGREES",
+      "episode": null,
+      "details": {
+        "max_abs": 89.99911858956331,
+        "registry_unit": "rad"
+      }
+    },
+    {
+      "check": "units",
+      "severity": "error",
+      "message": "'observation.state' joint 'right_wrist_angle' is declared rad but max|x|=90.0: values look like DEGREES",
+      "episode": null,
+      "details": {
+        "max_abs": 89.99911858956331,
+        "registry_unit": "rad"
+      }
+    },
+    {
+      "check": "units",
+      "severity": "error",
+      "message": "'observation.state' joint 'right_wrist_rotate' is declared rad but max|x|=76.4: values look like DEGREES",
+      "episode": null,
+      "details": {
+        "max_abs": 76.3880931567428,
+        "registry_unit": "rad"
+      }
+    },
+    {
+      "check": "units",
+      "severity": "error",
+      "message": "'observation.state' joint 'right_gripper' is declared rad but max|x|=90.0: values look like DEGREES",
+      "episode": null,
+      "details": {
+        "max_abs": 89.99963882023248,
+        "registry_unit": "rad"
+      }
+    },
+    {
+      "check": "units",
+      "severity": "error",
+      "message": "'action' joint 'left_waist' is declared rad but max|x|=90.0: values look like DEGREES",
+      "episode": null,
+      "details": {
+        "max_abs": 89.9961881848866,
+        "registry_unit": "rad"
+      }
+    },
+    {
+      "check": "units",
+      "severity": "error",
+      "message": "'action' joint 'left_shoulder' is declared rad but max|x|=90.0: values look like DEGREES",
+      "episode": null,
+      "details": {
+        "max_abs": 89.9961881848866,
+        "registry_unit": "rad"
+      }
+    },
+    {
+      "check": "units",
+      "severity": "error",
+      "message": "'action' joint 'left_elbow' is declared rad but max|x|=81.8: values look like DEGREES",
+      "episode": null,
+      "details": {
+        "max_abs": 81.83676841431135,
+        "registry_unit": "rad"
+      }
+    },
+    {
+      "check": "units",
+      "severity": "error",
+      "message": "'action' joint 'left_forearm_roll' is declared rad but max|x|=89.2: values look like DEGREES",
+      "episode": null,
+      "details": {
+        "max_abs": 89.21244339470402,
+        "registry_unit": "rad"
+      }
+    },
+    {
+      "check": "units",
+      "severity": "error",
+      "message": "'action' joint 'left_wrist_angle' is declared rad but max|x|=90.0: values look like DEGREES",
+      "episode": null,
+      "details": {
+        "max_abs": 89.9973932697022,
+        "registry_unit": "rad"
+      }
+    },
+    {
+      "check": "units",
+      "severity": "error",
+      "message": "'action' joint 'left_wrist_rotate' is declared rad but max|x|=86.3: values look like DEGREES",
+      "episode": null,
+      "details": {
+        "max_abs": 86.30318471968246,
+        "registry_unit": "rad"
+      }
+    },
+    {
+      "check": "units",
+      "severity": "error",
+      "message": "'action' joint 'left_gripper' is declared rad but max|x|=86.6: values look like DEGREES",
+      "episode": null,
+      "details": {
+        "max_abs": 86.6431109434113,
+        "registry_unit": "rad"
+      }
+    },
+    {
+      "check": "units",
+      "severity": "error",
+      "message": "'action' joint 'right_waist' is declared rad but max|x|=90.0: values look like DEGREES",
+      "episode": null,
+      "details": {
+        "max_abs": 89.998370072087,
+        "registry_unit": "rad"
+      }
+    },
+    {
+      "check": "units",
+      "severity": "error",
+      "message": "'action' joint 'right_shoulder' is declared rad but max|x|=89.0: values look like DEGREES",
+      "episode": null,
+      "details": {
+        "max_abs": 89.04224219610435,
+        "registry_unit": "rad"
+      }
+    },
+    {
+      "check": "units",
+      "severity": "error",
+      "message": "'action' joint 'right_elbow' is declared rad but max|x|=82.3: values look like DEGREES",
+      "episode": null,
+      "details": {
+        "max_abs": 82.33961603749025,
+        "registry_unit": "rad"
+      }
+    },
+    {
+      "check": "units",
+      "severity": "error",
+      "message": "'action' joint 'right_forearm_roll' is declared rad but max|x|=90.0: values look like DEGREES",
+      "episode": null,
+      "details": {
+        "max_abs": 89.99911858956331,
+        "registry_unit": "rad"
+      }
+    },
+    {
+      "check": "units",
+      "severity": "error",
+      "message": "'action' joint 'right_wrist_angle' is declared rad but max|x|=90.0: values look like DEGREES",
+      "episode": null,
+      "details": {
+        "max_abs": 89.99911858956331,
+        "registry_unit": "rad"
+      }
+    },
+    {
+      "check": "units",
+      "severity": "error",
+      "message": "'action' joint 'right_wrist_rotate' is declared rad but max|x|=76.4: values look like DEGREES",
+      "episode": null,
+      "details": {
+        "max_abs": 76.3880931567428,
+        "registry_unit": "rad"
+      }
+    },
+    {
+      "check": "units",
+      "severity": "error",
+      "message": "'action' joint 'right_gripper' is declared rad but max|x|=90.0: values look like DEGREES",
+      "episode": null,
+      "details": {
+        "max_abs": 89.99963882023248,
+        "registry_unit": "rad"
+      }
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+import numpy as np
+
+from conftest import make_dataset, rewrite
+from rdv.checks import Config, run_all
+from rdv.loader import load
+from rdv.registry import Registry
+
+REG = Registry()
+
+
+def run(root, embodiment=None):
+    ds = load(root)
+    return run_all(ds, REG.get(embodiment or ds.robot_type), Config())
+
+
+def errors(results, check):
+    return [f for f in results[check] if f.severity == "error"]
+
+
+def warnings(results, check):
+    return [f for f in results[check] if f.severity == "warning"]
+
+
+def test_clean_dataset_has_no_errors_or_warnings(clean):
+    res = run(clean)
+    assert all(f.severity == "info" for fs in res.values() for f in fs)
+
+
+def test_non_monotonic_timestamps(clean):
+    def bad(df):
+        df.loc[10, "timestamp"] = df.loc[9, "timestamp"]  # duplicate -> dt == 0
+    rewrite(clean, bad)
+    assert len(errors(run(clean), "timestamps")) == 1
+
+
+def test_gap_reports_dropped_frames(clean):
+    def gap(df):
+        df.drop(index=[20, 21, 22], inplace=True)  # remove 3 frames from episode 0
+        df.reset_index(drop=True, inplace=True)
+    rewrite(clean, gap)
+    w = warnings(run(clean), "timestamps")
+    assert any("gap" in f.message and "3 dropped" in f.message for f in w)
+
+
+def test_declared_vs_actual_sampling_rate(tmp_path):
+    root = make_dataset(tmp_path / "d", fps=30)
+    rewrite(root, lambda df: df.__setitem__("timestamp", (df["timestamp"] * 2).astype("float32")))  # now ~15 Hz
+    errs = errors(run(root), "sampling_rate")
+    assert errs and "declared 30" in errs[0].message
+
+
+def test_nan_detected_with_joint_name(tmp_path):
+    root = make_dataset(tmp_path / "d", names=["shoulder_pan.pos", "shoulder_lift.pos", "elbow_flex.pos",
+                                               "wrist_flex.pos", "wrist_roll.pos", "gripper.pos"])
+    def inject(df):
+        v = np.array(df.loc[5, "observation.state"], dtype=float)
+        v[2] = np.nan
+        df.at[5, "observation.state"] = v
+    rewrite(root, inject)
+    errs = errors(run(root), "nan_inf")
+    assert errs and errs[0].details["per_joint"] == {"elbow_flex.pos": 1}
+
+
+def test_degrees_in_radian_embodiment_is_flagged(tmp_path):
+    root = make_dataset(tmp_path / "d", robot_type="aloha", dof=14, fps=50, amplitude=90.0)  # degrees!
+    errs = errors(run(root), "units_and_limits")
+    assert errs and "DEGREES" in errs[0].message
+
+
+def test_radians_in_degree_embodiment_is_warned(tmp_path):
+    root = make_dataset(tmp_path / "d", amplitude=1.0)  # so101 is 'deg', values ~1 rad
+    w = warnings(run(root), "units_and_limits")
+    assert w and "RADIANS" in w[0].message
+
+
+def test_wrong_dimension_vs_embodiment(tmp_path):
+    root = make_dataset(tmp_path / "d", robot_type="so101", dof=7)
+    errs = errors(run(root), "dimensions")
+    assert any("expects 6" in f.message for f in errs)
+
+
+def test_info_shape_mismatch(tmp_path):
+    root = make_dataset(tmp_path / "d", declared_shape=5)
+    assert any("declares shape" in f.message for f in errors(run(root), "dimensions"))
+
+
+def test_ragged_vectors(clean):
+    def ragged(df):
+        df.at[3, "action"] = [0.0, 1.0]
+    rewrite(clean, ragged)
+    assert any("inconsistent" in f.message for f in errors(run(clean), "dimensions"))
+
+
+def test_joint_order_mismatch(tmp_path):
+    swapped = ["shoulder_lift", "shoulder_pan", "elbow_flex", "wrist_flex", "wrist_roll", "gripper"]
+    root = make_dataset(tmp_path / "d", names=swapped)
+    assert any("ORDER" in f.message for f in errors(run(root), "dimensions"))
+
+
+def test_unknown_embodiment_skips_embodiment_checks(tmp_path):
+    root = make_dataset(tmp_path / "d", robot_type="mystery_bot")
+    res = run(root)
+    assert any("No embodiment registry" in f.message for f in res["structure"])
+    assert not errors(res, "units_and_limits")

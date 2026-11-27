@@ -1,0 +1,16 @@
+# NOTE: joint limits below are PLACEHOLDERS. Replace them with values from your
+# robot's calibration file / datasheet before relying on limit checks.
+name: so101
+description: SO-101 6-DoF desktop arm (single arm, follower)
+aliases: [so101_follower, so100, so100_follower, so_follower]
+fps: 30
+frames:
+  base: base_link
+  end_effector: gripper_link
+joints:
+  - {name: shoulder_pan,  unit: deg, min: -180, max: 180}
+  - {name: shoulder_lift, unit: deg, min: -180, max: 180}
+  - {name: elbow_flex,    unit: deg, min: -180, max: 180}
+  - {name: wrist_flex,    unit: deg, min: -180, max: 180}
+  - {name: wrist_roll,    unit: deg, min: -180, max: 180}
+  - {name: gripper,       unit: deg, min: -180, max: 180}

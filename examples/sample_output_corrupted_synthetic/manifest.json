@@ -1,0 +1,32 @@
+{
+  "manifest_version": 1,
+  "snapshot_id": "172f5381b3d9be6a1c917d0a2d1d9eae6a0aaa5fdd37dc324af6277ad8779472",
+  "source": "/tmp/demo_bad",
+  "hub_revision": null,
+  "generated_at": "2026-11-27T05:05:26+00:00",
+  "validator_version": "0.1.0",
+  "robot_type": "aloha",
+  "fps": 50,
+  "episodes": 4,
+  "frames": 318,
+  "embodiment": {
+    "name": "aloha",
+    "registry_sha256": "63811cf688af4565f073cf1f9402e1b0e9342668bd630c35ca6cd9426d82e29c"
+  },
+  "validation": {
+    "status": "FAIL",
+    "errors": 30,
+    "warnings": 2,
+    "infos": 1
+  },
+  "files": {
+    "meta/info.json": {
+      "sha256": "c3ddd7309841d9d0b02dea9e74735c448404b242295d18cb0ace2b657780ab8d",
+      "bytes": 211
+    },
+    "data/chunk-000/file-000.parquet": {
+      "sha256": "6c49d695bb12fcc36d65a24f770e4f8cd126cc588544dd8007528a4454eebd77",
+      "bytes": 24633
+    }
+  }
+}

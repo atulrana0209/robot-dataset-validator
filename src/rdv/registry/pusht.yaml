@@ -1,0 +1,10 @@
+# 2-D planar pushing task: agent (x, y) position in image pixels.
+name: pusht
+description: PushT simulated task, 2-D agent position / target
+aliases: [push_t]
+fps: 10
+frames:
+  base: image_frame
+joints:
+  - {name: x, unit: px, min: 0, max: 512}
+  - {name: y, unit: px, min: 0, max: 512}
