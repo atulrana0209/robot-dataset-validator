@@ -245,7 +245,12 @@ def check_units_and_limits(ds: Dataset, emb: Embodiment | None, cfg: Config) -> 
                                    "values look like DEGREES",
                                    details={"max_abs": amax, "registry_unit": "rad"}))
                 flagged = True
-            elif joint.unit == "deg" and not vector_is_deg and amax < 2 * math.pi and (joint.max - joint.min) > 8 * math.pi:
+            elif (
+                joint.unit == "deg"
+                and not vector_is_deg
+                and amax < 2 * math.pi
+                and (joint.max - joint.min) > 8 * math.pi
+            ):
                 out.append(Finding("units", WARNING,
                                    f"'{key}' joint '{joint.name}' is declared deg but max|x|={amax:.2f}: "
                                    "values may be RADIANS",
@@ -303,7 +308,12 @@ def check_action_state_consistency(ds: Dataset, emb: Embodiment | None, cfg: Con
                         "action_state_consistency", ERROR,
                         f"Episode {ep}: action wildly out of range of state for joint '{_joint_label(j, names)}' "
                         f"(max |action - state| = {max_diff[j]:.1f} vs range {joint_span:.1f} {joint.unit})",
-                        ep, details={"joint": _joint_label(j, names), "max_diff": float(max_diff[j]), "span": joint_span}
+                        ep,
+                        details={
+                            "joint": _joint_label(j, names),
+                            "max_diff": float(max_diff[j]),
+                            "span": joint_span,
+                        },
                     ))
         else:
             s_std = np.std(s_ep, axis=0)

@@ -1,6 +1,6 @@
 import numpy as np
-
 from conftest import make_dataset, rewrite
+
 from rdv.checks import Config, run_all
 from rdv.loader import load
 from rdv.registry import Registry

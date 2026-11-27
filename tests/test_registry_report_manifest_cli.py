@@ -1,13 +1,13 @@
 import json
 
 import pytest
-
 from conftest import make_dataset, rewrite
-from rdv.cli import main
-from rdv.manifest import build_manifest
-from rdv.loader import load
-from rdv.registry import Registry, RegistryError, normalise_name
+
 from rdv.checks import run_all
+from rdv.cli import main
+from rdv.loader import load
+from rdv.manifest import build_manifest
+from rdv.registry import Registry, RegistryError, normalise_name
 from rdv.report import build_report
 
 

@@ -80,7 +80,6 @@ def main(argv: list[str] | None = None) -> int:
         for src, rep, emb in all_reports:
             d = rep["dataset"]
             s = rep["summary"]
-            sr_info = rep.get("checks", {}).get("sampling_rate", {})
             meas_hz = "-"
             for f in rep.get("findings", []):
                 if f.get("check") == "sampling_rate" and "measured_hz" in f.get("details", {}):
@@ -89,9 +88,12 @@ def main(argv: list[str] | None = None) -> int:
             emb_name = emb.name if emb else "none"
             folder = Path(src).name
             fps_str = f"{d['fps']} / {meas_hz}" if d['fps'] else f"- / {meas_hz}"
-            lines.append(
-                f"| `{src}` | **{s['status']}** | {emb_name} | {fps_str} | {d['episodes']} | {d['frames']} | {s['errors']} | {s['warnings']} | [{folder}/report.html]({folder}/report.html) |"
+            row = (
+                f"| `{src}` | **{s['status']}** | {emb_name} | {fps_str} | "
+                f"{d['episodes']} | {d['frames']} | {s['errors']} | {s['warnings']} | "
+                f"[{folder}/report.html]({folder}/report.html) |"
             )
+            lines.append(row)
         summary_md.write_text("\n".join(lines) + "\n")
         print(f"Combined summary written to {summary_md}")
 
