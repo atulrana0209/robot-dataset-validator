@@ -59,3 +59,21 @@ def test_cli_writes_all_outputs_and_exit_codes(tmp_path):
 def test_cli_missing_dataset_returns_2(tmp_path, capsys):
     (tmp_path / "empty").mkdir()
     assert main(["validate", str(tmp_path / "empty")]) == 2
+
+
+def test_loader_ignores_auxiliary_parquet_files(tmp_path):
+    root = make_dataset(tmp_path / "ds")
+    # Simulate Hub auto-exported train split in data root
+    aux = root / "data" / "train-00000-of-00001.parquet"
+    import pandas as pd
+    pd.DataFrame({"timestamp": [999.0], "episode_index": [99], "frame_index": [0]}).to_parquet(aux)
+    # Update info.json to specify data_path as in LeRobot v2/v3
+    info_path = root / "meta" / "info.json"
+    info = json.loads(info_path.read_text())
+    info["data_path"] = "data/chunk-{chunk_index:03d}/file-{file_index:03d}.parquet"
+    info_path.write_text(json.dumps(info))
+
+    ds = load(root)
+    assert len(ds.data_files) == 1
+    assert aux not in ds.data_files
+    assert 99 not in ds.frames["episode_index"].values

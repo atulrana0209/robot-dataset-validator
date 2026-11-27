@@ -31,7 +31,9 @@ def rewrite(root: Path, fn):
     """Load the parquet, apply fn(df) -> df, write back."""
     p = root / "data" / "chunk-000" / "file-000.parquet"
     df = pd.read_parquet(p)
-    fn(df)
+    res = fn(df)
+    if res is not None:
+        df = res
     df.to_parquet(p)
 
 

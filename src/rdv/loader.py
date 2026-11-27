@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import re
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -62,6 +63,21 @@ def _download(repo_id: str, revision: str | None) -> tuple[Path, str | None]:
     return Path(path), sha
 
 
+def find_data_files(root: Path, info: dict) -> list[Path]:
+    """Find parquet data files matching info.json data_path or chunk hierarchy, avoiding auxiliary files."""
+    data_path = info.get("data_path")
+    if data_path:
+        pattern = re.sub(r"\{[^}]+\}", "*", data_path)
+        files = sorted(root.glob(pattern))
+        if files:
+            return files
+    # Try chunk directory if present
+    chunk_files = sorted((root / "data").glob("chunk-*/*.parquet"))
+    if chunk_files:
+        return chunk_files
+    return sorted((root / "data").rglob("*.parquet"))
+
+
 def load(source: str | Path, revision: str | None = None) -> Dataset:
     """`source` is a local dataset folder or a Hub repo id such as 'lerobot/pusht'."""
     src = str(source)
@@ -75,7 +91,7 @@ def load(source: str | Path, revision: str | None = None) -> Dataset:
         raise LoadError(f"{info_path} not found - not a LeRobot dataset folder?")
     info = json.loads(info_path.read_text())
 
-    files = sorted((root / "data").rglob("*.parquet"))
+    files = find_data_files(root, info)
     if not files:
         raise LoadError(f"No parquet files under {root / 'data'}")
 

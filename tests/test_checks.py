@@ -35,8 +35,7 @@ def test_non_monotonic_timestamps(clean):
 
 def test_gap_reports_dropped_frames(clean):
     def gap(df):
-        df.drop(index=[20, 21, 22], inplace=True)  # remove 3 frames from episode 0
-        df.reset_index(drop=True, inplace=True)
+        return df.drop(index=[20, 21, 22]).reset_index(drop=True)  # remove 3 frames from episode 0
     rewrite(clean, gap)
     w = warnings(run(clean), "timestamps")
     assert any("gap" in f.message and "3 dropped" in f.message for f in w)
