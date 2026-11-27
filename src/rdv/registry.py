@@ -16,10 +16,12 @@ class RegistryError(ValueError):
 
 
 def normalise_name(name: str) -> str:
-    """'Shoulder-Pan.pos' -> 'shoulder_pan' (strip LeRobot suffixes, unify separators)."""
+    """'Shoulder-Pan.pos' -> 'shoulder_pan' (strip LeRobot suffixes/prefixes, unify separators)."""
     n = name.strip().lower()
     n = re.sub(r"\.(pos|vel|torque)$", "", n)
-    return re.sub(r"[\s\-]+", "_", n)
+    n = re.sub(r"[\s\-]+", "_", n)
+    n = re.sub(r"^(main|follower|leader)_", "", n)
+    return n
 
 
 @dataclass(frozen=True)

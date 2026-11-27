@@ -1,0 +1,62 @@
+{
+  "validator_version": "0.1.0",
+  "generated_at": "2026-11-27T05:32:50+00:00",
+  "dataset": {
+    "source": "pdd46465/so100_test",
+    "revision": "4655a628ba8f3c8a744fe8aa368c43e05ea7f0e4",
+    "robot_type": "so100",
+    "fps": 30,
+    "frames": 1255,
+    "episodes": 2
+  },
+  "embodiment": {
+    "name": "so101",
+    "dof": 6,
+    "registry_file": "/mnt/d/robot-dataset-validator/src/rdv/registry/so101.yaml"
+  },
+  "summary": {
+    "status": "PASS",
+    "errors": 0,
+    "warnings": 0,
+    "infos": 1
+  },
+  "checks": {
+    "structure": {
+      "status": "PASS",
+      "findings": 0
+    },
+    "timestamps": {
+      "status": "PASS",
+      "findings": 0
+    },
+    "sampling_rate": {
+      "status": "PASS",
+      "findings": 1
+    },
+    "nan_inf": {
+      "status": "PASS",
+      "findings": 0
+    },
+    "dimensions": {
+      "status": "PASS",
+      "findings": 0
+    },
+    "units_and_limits": {
+      "status": "PASS",
+      "findings": 0
+    }
+  },
+  "findings": [
+    {
+      "check": "sampling_rate",
+      "severity": "info",
+      "message": "Measured 30.00 Hz (declared 30 Hz)",
+      "episode": null,
+      "details": {
+        "measured_hz": 30.000028610256777,
+        "declared_hz": 30,
+        "jitter": 1.5190428150479216e-05
+      }
+    }
+  ]
+}

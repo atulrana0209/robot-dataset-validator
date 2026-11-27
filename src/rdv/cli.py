@@ -38,6 +38,10 @@ def main(argv: list[str] | None = None) -> int:
         print(f"error: {e}", file=sys.stderr)
         return 2
     emb = reg.get(a.embodiment) if a.embodiment else reg.get(ds.robot_type)
+    if emb is None and not a.embodiment and ds.source:
+        from pathlib import Path
+        src_name = Path(ds.source).name.lower()
+        emb = reg.get(src_name)
     if a.embodiment and emb is None:
         print(f"error: embodiment '{a.embodiment}' not in registry ({reg.names()})", file=sys.stderr)
         return 2

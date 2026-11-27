@@ -1,5 +1,7 @@
-# NOTE: joint limits below are PLACEHOLDERS. Replace them with values from your
-# robot's calibration file / datasheet before relying on limit checks.
+# SO-101 / SO-ARM100 6-DoF robotic arm.
+# Hardware reference: https://github.com/TheRobotStudio/SO-ARM100
+# Motors: Feetech STS3215 magnetic encoder smart serial servos (360-degree rotation / -180 to +180 deg).
+# Calibrated offsets on real robots can slightly exceed +/- 180 deg (e.g. shoulder_lift, elbow_flex).
 name: so101
 description: SO-101 6-DoF desktop arm (single arm, follower)
 aliases: [so101_follower, so100, so100_follower, so_follower]
@@ -8,9 +10,9 @@ frames:
   base: base_link
   end_effector: gripper_link
 joints:
-  - {name: shoulder_pan,  unit: deg, min: -180, max: 180}
-  - {name: shoulder_lift, unit: deg, min: -180, max: 180}
-  - {name: elbow_flex,    unit: deg, min: -180, max: 180}
-  - {name: wrist_flex,    unit: deg, min: -180, max: 180}
-  - {name: wrist_roll,    unit: deg, min: -180, max: 180}
-  - {name: gripper,       unit: deg, min: -180, max: 180}
+  - {name: shoulder_pan,  unit: deg, min: -180.0, max: 180.0}  # observed [-51.1, 100.9] across so101 datasets
+  - {name: shoulder_lift, unit: deg, min: -180.0, max: 215.0}  # observed max 201.3 from BasedLukas/so101_test_2
+  - {name: elbow_flex,    unit: deg, min: -180.0, max: 195.0}  # observed max 182.4 from kaiserbuffle/so101_test
+  - {name: wrist_flex,    unit: deg, min: -180.0, max: 180.0}  # observed [-32.3, 102.2] from Towa25/so101_camera_calibration_apriltag
+  - {name: wrist_roll,    unit: deg, min: -180.0, max: 180.0}  # observed [-108.0, 105.8] from BasedLukas/so101_test_2
+  - {name: gripper,       unit: deg, min: -180.0, max: 180.0}  # STS3215 physical range [-180, 180]; task range [-3.3, 78.0]

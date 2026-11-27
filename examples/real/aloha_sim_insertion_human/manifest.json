@@ -1,0 +1,56 @@
+{
+  "manifest_version": 1,
+  "snapshot_id": "a0574fad610448e1bd230f389034849684dda02b383488ddf4bf9061697e9ff2",
+  "source": "lerobot/aloha_sim_insertion_human",
+  "hub_revision": "cc571a3c661df81b566dbfde3d5c1e85fcdf7884",
+  "generated_at": "2026-11-27T05:20:55+00:00",
+  "validator_version": "0.1.0",
+  "robot_type": "aloha",
+  "fps": 50,
+  "episodes": 50,
+  "frames": 25000,
+  "embodiment": {
+    "name": "aloha",
+    "registry_sha256": "63811cf688af4565f073cf1f9402e1b0e9342668bd630c35ca6cd9426d82e29c"
+  },
+  "validation": {
+    "status": "PASS",
+    "errors": 0,
+    "warnings": 0,
+    "infos": 1
+  },
+  "files": {
+    "meta/episodes/chunk-000/file-000.parquet": {
+      "sha256": "d511aab315641f2b94c571f70af5b60ad7d691e87fe572be4ce6403ab3dade25",
+      "bytes": 88256
+    },
+    "meta/info.json": {
+      "sha256": "e4b2acb5cca409211b4b3b92c5abdadd833e459dcfa3d1bbdfa682fc09d99265",
+      "bytes": 2676
+    },
+    "meta/stats.json": {
+      "sha256": "a319b4bc3698c16f35bc1977c04dee00d05f53c83d6a4284600a8b2e28714982",
+      "bytes": 6987
+    },
+    "meta/tasks.parquet": {
+      "sha256": "f84fe7ff7679883b900554f83ca6a8caa7ff1f734ff38baab6a65952ec9dcaa8",
+      "bytes": 2185
+    },
+    "data/chunk-000/file-000.parquet": {
+      "sha256": "b56ca5d5cc69070b753b10578a8a0da6a4ec883e34bf9666b0c51c7c42b5c2b9",
+      "bytes": 855778
+    },
+    "data/chunk-000/file-001.parquet": {
+      "sha256": "08a89503fe1dab024a0816d39a808edcce266696b8891210675b1b6ba8caa28e",
+      "bytes": 847617
+    },
+    "data/chunk-000/file-002.parquet": {
+      "sha256": "1d65593f389d9446ddc84e6cfe8c18f38d1112652f7568b5a308234b58dfa750",
+      "bytes": 855579
+    },
+    "data/chunk-000/file-003.parquet": {
+      "sha256": "54984c0d8b6e0b120ad31943c88bfda70c4a7c24b8fe00f7d1d7415e0c4993cd",
+      "bytes": 293268
+    }
+  }
+}

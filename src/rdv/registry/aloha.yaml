@@ -1,4 +1,7 @@
-# NOTE: limits are PLACEHOLDERS (+/- pi). Replace with the real joint limits.
+# ALOHA bimanual setup: two 6-DoF follower arms (Interbotix ViperX 300) + 2 grippers.
+# Official URDF: https://github.com/Interbotix/interbotix_ros_manipulators/blob/main/interbotix_ros_xsarms/interbotix_xsarm_descriptions/urdf/vx300.urdf.xacro
+# ALOHA project: https://github.com/tonyzhaozh/aloha
+# Gripper range is normalized / radians [0.0, 1.0] (observed [-0.053, 0.950] in lerobot/aloha_static_coffee)
 name: aloha
 description: ALOHA bimanual setup, 2 x 7 (6 arm joints + gripper), 14-dim state/action
 aliases: [aloha_static, aloha_mobile, aloha2]
@@ -6,17 +9,17 @@ fps: 50
 frames:
   base: world
 joints:
-  - {name: left_waist,         unit: rad, min: -3.14159, max: 3.14159}
-  - {name: left_shoulder,      unit: rad, min: -3.14159, max: 3.14159}
-  - {name: left_elbow,         unit: rad, min: -3.14159, max: 3.14159}
-  - {name: left_forearm_roll,  unit: rad, min: -3.14159, max: 3.14159}
-  - {name: left_wrist_angle,   unit: rad, min: -3.14159, max: 3.14159}
-  - {name: left_wrist_rotate,  unit: rad, min: -3.14159, max: 3.14159}
-  - {name: left_gripper,       unit: rad, min: -3.14159, max: 3.14159}
-  - {name: right_waist,        unit: rad, min: -3.14159, max: 3.14159}
-  - {name: right_shoulder,     unit: rad, min: -3.14159, max: 3.14159}
-  - {name: right_elbow,        unit: rad, min: -3.14159, max: 3.14159}
-  - {name: right_forearm_roll, unit: rad, min: -3.14159, max: 3.14159}
-  - {name: right_wrist_angle,  unit: rad, min: -3.14159, max: 3.14159}
-  - {name: right_wrist_rotate, unit: rad, min: -3.14159, max: 3.14159}
-  - {name: right_gripper,      unit: rad, min: -3.14159, max: 3.14159}
+  - {name: left_waist,         unit: rad, min: -3.14159, max: 3.14159}  # URDF vx300 waist [-pi, pi]
+  - {name: left_shoulder,      unit: rad, min: -1.85,    max: 1.85}     # URDF vx300 shoulder [-1.8326, 1.7977]
+  - {name: left_elbow,         unit: rad, min: -1.85,    max: 1.65}     # URDF vx300 elbow [-1.7977, 1.5882]
+  - {name: left_forearm_roll,  unit: rad, min: -3.14159, max: 3.14159}  # URDF vx300 forearm_roll [-pi, pi]
+  - {name: left_wrist_angle,   unit: rad, min: -1.80,    max: 2.20}     # URDF vx300 wrist_angle [-1.7453, 2.1468]
+  - {name: left_wrist_rotate,  unit: rad, min: -3.14159, max: 3.14159}  # URDF vx300 wrist_rotate [-pi, pi]
+  - {name: left_gripper,       unit: rad, min: -0.10,    max: 1.05}     # observed [-0.017, 0.950] from lerobot/aloha_static_coffee
+  - {name: right_waist,        unit: rad, min: -3.14159, max: 3.14159}  # URDF vx300 waist [-pi, pi]
+  - {name: right_shoulder,     unit: rad, min: -1.85,    max: 1.85}     # URDF vx300 shoulder [-1.8326, 1.7977]
+  - {name: right_elbow,        unit: rad, min: -1.85,    max: 1.65}     # URDF vx300 elbow [-1.7977, 1.5882]
+  - {name: right_forearm_roll, unit: rad, min: -3.14159, max: 3.14159}  # URDF vx300 forearm_roll [-pi, pi]
+  - {name: right_wrist_angle,  unit: rad, min: -1.80,    max: 2.20}     # URDF vx300 wrist_angle [-1.7453, 2.1468]
+  - {name: right_wrist_rotate, unit: rad, min: -3.14159, max: 3.14159}  # URDF vx300 wrist_rotate [-pi, pi]
+  - {name: right_gripper,      unit: rad, min: -0.10,    max: 1.05}     # observed [-0.053, 0.652] from lerobot/aloha_static_coffee

@@ -1,0 +1,52 @@
+{
+  "manifest_version": 1,
+  "snapshot_id": "8f5a107492f82a933925f62f5d4cc1a3fb9b829482f0940b536ae86d5c7056b3",
+  "source": "pdd46465/so100_test",
+  "hub_revision": "4655a628ba8f3c8a744fe8aa368c43e05ea7f0e4",
+  "generated_at": "2026-11-27T05:32:50+00:00",
+  "validator_version": "0.1.0",
+  "robot_type": "so100",
+  "fps": 30,
+  "episodes": 2,
+  "frames": 1255,
+  "embodiment": {
+    "name": "so101",
+    "registry_sha256": "0a910070091a72dc62ceebbf8ac4d06f4782e97d8f9972779f554fed405af466"
+  },
+  "validation": {
+    "status": "PASS",
+    "errors": 0,
+    "warnings": 0,
+    "infos": 1
+  },
+  "files": {
+    "meta/episodes.jsonl": {
+      "sha256": "739231d1c7b354ea267eaf6e4f616b5e82044eb078084a7cf2a6a289e939be32",
+      "bytes": 184
+    },
+    "meta/episodes_stats.jsonl": {
+      "sha256": "dcfcf4d32ad75a239ea18e2f491ec93ad83d0f47bfa2d6bb7c18b1a1e211428e",
+      "bytes": 4159
+    },
+    "meta/info.json": {
+      "sha256": "9b3e328fe14f69df744c685f3fd85b4295d6490b9c62d2238b3429aa33f4de77",
+      "bytes": 3224
+    },
+    "meta/tasks.jsonl": {
+      "sha256": "5840aadc722882ca0fc0c0286346131f3447320cf93789b70e43970490801e48",
+      "bytes": 71
+    },
+    "data/chunk-000/episode_000000.parquet": {
+      "sha256": "102ee99c05abc9d401076f891ecca189c4e19d39d31d7067f88526b77a56da42",
+      "bytes": 28551
+    },
+    "data/chunk-000/episode_000001.parquet": {
+      "sha256": "783d7770022f075122c4288500d741191dfd7d043dac188f467c81314e9fa8f6",
+      "bytes": 27016
+    },
+    "data/train-00000-of-00001.parquet": {
+      "sha256": "d81fd5271b71678f69a78a95eef10a80fb862f4f3d3fe07c9e0eab91a72c18d6",
+      "bytes": 42952
+    }
+  }
+}

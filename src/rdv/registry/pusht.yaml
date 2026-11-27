@@ -1,4 +1,6 @@
-# 2-D planar pushing task: agent (x, y) position in image pixels.
+# 2-D planar pushing task: agent (motor_0=x, motor_1=y) position in image pixels.
+# Joint names verified from lerobot/pusht meta/info.json.
+# Canonical environment: https://github.com/huggingface/lerobot (lerobot/pusht)
 name: pusht
 description: PushT simulated task, 2-D agent position / target
 aliases: [push_t]
@@ -6,5 +8,5 @@ fps: 10
 frames:
   base: image_frame
 joints:
-  - {name: x, unit: px, min: 0, max: 512}
-  - {name: y, unit: px, min: 0, max: 512}
+  - {name: motor_0, unit: px, min: 0, max: 512}
+  - {name: motor_1, unit: px, min: 0, max: 512}

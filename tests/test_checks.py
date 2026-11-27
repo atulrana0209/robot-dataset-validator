@@ -101,3 +101,26 @@ def test_unknown_embodiment_skips_embodiment_checks(tmp_path):
     res = run(root)
     assert any("No embodiment registry" in f.message for f in res["structure"])
     assert not errors(res, "units_and_limits")
+
+
+def test_prefixed_joint_names_normalised(tmp_path):
+    prefixed = ["main_shoulder_pan", "main_shoulder_lift", "main_elbow_flex",
+                "main_wrist_flex", "main_wrist_roll", "main_gripper"]
+    root = make_dataset(tmp_path / "d", names=prefixed)
+    res = run(root)
+    assert not any("differ from registry" in f.message for f in warnings(res, "dimensions"))
+
+
+def test_small_movement_gripper_not_flagged_as_radians_when_arm_is_deg(tmp_path):
+    root = make_dataset(tmp_path / "d", amplitude=50.0)
+    # Set joint 5 (gripper) to small values (e.g. 1.5 deg) while arm operates at ~50 deg
+    def dampen_gripper(df):
+        for col in ("observation.state", "action"):
+            vecs = [list(v) for v in df[col]]
+            for v in vecs:
+                v[5] = 1.5
+            df[col] = vecs
+    rewrite(root, dampen_gripper)
+    res = run(root)
+    # Gripper should not be warned as RADIANS because the vector is already confirmed to be degrees
+    assert not any("RADIANS" in f.message for f in warnings(res, "units_and_limits"))

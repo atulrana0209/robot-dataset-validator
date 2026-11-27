@@ -1,0 +1,48 @@
+{
+  "manifest_version": 1,
+  "snapshot_id": "ab16a71ded9be9496ce10c9152d9b15df5c379123ceb6adc0496adf969f42700",
+  "source": "BasedLukas/so101_test_2",
+  "hub_revision": "4b76a398dcfd85aa888f354c514946fd448061d9",
+  "generated_at": "2026-11-27T05:32:53+00:00",
+  "validator_version": "0.1.0",
+  "robot_type": "so101",
+  "fps": 30,
+  "episodes": 2,
+  "frames": 896,
+  "embodiment": {
+    "name": "so101",
+    "registry_sha256": "0a910070091a72dc62ceebbf8ac4d06f4782e97d8f9972779f554fed405af466"
+  },
+  "validation": {
+    "status": "PASS",
+    "errors": 0,
+    "warnings": 0,
+    "infos": 1
+  },
+  "files": {
+    "meta/episodes.jsonl": {
+      "sha256": "7d249eca235334f5396a382b907daa61b8331852ad69fc4c7b433d647621e9e5",
+      "bytes": 184
+    },
+    "meta/episodes_stats.jsonl": {
+      "sha256": "e7f5268f43cd221e4037cf1dce5a15b80dd9568740e88e23803a1798afd11bd2",
+      "bytes": 4084
+    },
+    "meta/info.json": {
+      "sha256": "ac9f16d6b9645db8c39a8b34532e9c7769b472c86a1712e5c2a6e928befadc53",
+      "bytes": 3223
+    },
+    "meta/tasks.jsonl": {
+      "sha256": "5840aadc722882ca0fc0c0286346131f3447320cf93789b70e43970490801e48",
+      "bytes": 71
+    },
+    "data/chunk-000/episode_000000.parquet": {
+      "sha256": "ac410a7db31710e24b6948aea2917b3accda44692fa04a977436c2aa3ce97512",
+      "bytes": 23056
+    },
+    "data/chunk-000/episode_000001.parquet": {
+      "sha256": "6210c3de1ed121893141f362c6e148bb95d14d198465854dde353449ac8a47a8",
+      "bytes": 21360
+    }
+  }
+}

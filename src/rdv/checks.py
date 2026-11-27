@@ -226,6 +226,8 @@ def check_units_and_limits(ds: Dataset, emb: Embodiment | None, cfg: Config) -> 
         X = _vector(ds, key)
         if X is None or X.shape[1] != emb.dof:
             continue  # dimension problems are reported by check_dimensions
+        finite_X = X[np.isfinite(X)]
+        vector_is_deg = bool(finite_X.size and np.max(np.abs(finite_X)) > cfg.rad_as_deg_threshold)
         for j, joint in enumerate(emb.joints):
             x = X[:, j]
             x = x[np.isfinite(x)]
@@ -239,7 +241,7 @@ def check_units_and_limits(ds: Dataset, emb: Embodiment | None, cfg: Config) -> 
                                    "values look like DEGREES",
                                    details={"max_abs": amax, "registry_unit": "rad"}))
                 flagged = True
-            elif joint.unit == "deg" and amax < 2 * math.pi and (joint.max - joint.min) > 8 * math.pi:
+            elif joint.unit == "deg" and not vector_is_deg and amax < 2 * math.pi and (joint.max - joint.min) > 8 * math.pi:
                 out.append(Finding("units", WARNING,
                                    f"'{key}' joint '{joint.name}' is declared deg but max|x|={amax:.2f}: "
                                    "values may be RADIANS",

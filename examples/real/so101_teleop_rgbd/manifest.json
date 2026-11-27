@@ -1,0 +1,44 @@
+{
+  "manifest_version": 1,
+  "snapshot_id": "ad71229f4d1b63af3d8ea5ea75e7d2e2b4845af0b60e6ab18ccd119306ad5d85",
+  "source": "Towa25/so101_teleop_rgbd",
+  "hub_revision": "fd361001b02dd845ffa59f65b92af07da1c7cb66",
+  "generated_at": "2026-11-27T05:32:46+00:00",
+  "validator_version": "0.1.0",
+  "robot_type": "so_follower",
+  "fps": 30,
+  "episodes": 5,
+  "frames": 2428,
+  "embodiment": {
+    "name": "so101",
+    "registry_sha256": "0a910070091a72dc62ceebbf8ac4d06f4782e97d8f9972779f554fed405af466"
+  },
+  "validation": {
+    "status": "PASS",
+    "errors": 0,
+    "warnings": 0,
+    "infos": 1
+  },
+  "files": {
+    "meta/episodes/chunk-000/file-000.parquet": {
+      "sha256": "d9890159ae29a69e6441dc684777c5b71c4ab379c930e620975ce76c6d2a370d",
+      "bytes": 77652
+    },
+    "meta/info.json": {
+      "sha256": "e9d8aad0e3bf1f0064bd6021848437ae527050c0616ba453ac5848ccd73cdb44",
+      "bytes": 5924
+    },
+    "meta/stats.json": {
+      "sha256": "18ccda138b1ec2c213e23cb7986490291ade3cec98e69e41db3744c20e9e433b",
+      "bytes": 15504
+    },
+    "meta/tasks.parquet": {
+      "sha256": "57000fc645d68e009f287d015a46237daa592305142d059f864a0b5e0a6ede7e",
+      "bytes": 2160
+    },
+    "data/chunk-000/file-000.parquet": {
+      "sha256": "e6f9a80d1791cbec354abe1af9e063a14838f6de7ab47f06190619af26b19ee7",
+      "bytes": 107845
+    }
+  }
+}

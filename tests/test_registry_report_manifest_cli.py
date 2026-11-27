@@ -20,6 +20,9 @@ def test_builtin_registry_loads_and_resolves_aliases():
 
 def test_normalise_name():
     assert normalise_name("Shoulder-Pan.pos") == "shoulder_pan"
+    assert normalise_name("main_shoulder_pan") == "shoulder_pan"
+    assert normalise_name("follower_elbow_flex") == "elbow_flex"
+    assert normalise_name("leader-wrist-roll") == "wrist_roll"
 
 
 def test_invalid_registry_rejected(tmp_path):
@@ -77,3 +80,11 @@ def test_loader_ignores_auxiliary_parquet_files(tmp_path):
     assert len(ds.data_files) == 1
     assert aux not in ds.data_files
     assert 99 not in ds.frames["episode_index"].values
+
+
+def test_cli_autodetects_embodiment_from_source_name(tmp_path):
+    root = make_dataset(tmp_path / "pusht", robot_type="unknown", dof=2, names=["motor_0", "motor_1"])
+    out = tmp_path / "out_pusht"
+    assert main(["validate", str(root), "--out", str(out)]) == 0
+    report = json.loads((out / "report.json").read_text())
+    assert report["embodiment"]["name"] == "pusht"

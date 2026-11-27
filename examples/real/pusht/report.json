@@ -1,0 +1,62 @@
+{
+  "validator_version": "0.1.0",
+  "generated_at": "2026-11-27T05:32:41+00:00",
+  "dataset": {
+    "source": "lerobot/pusht",
+    "revision": "7628202a2180972f291ba1bc6723834921e72c19",
+    "robot_type": "unknown",
+    "fps": 10,
+    "frames": 25650,
+    "episodes": 206
+  },
+  "embodiment": {
+    "name": "pusht",
+    "dof": 2,
+    "registry_file": "/mnt/d/robot-dataset-validator/src/rdv/registry/pusht.yaml"
+  },
+  "summary": {
+    "status": "PASS",
+    "errors": 0,
+    "warnings": 0,
+    "infos": 1
+  },
+  "checks": {
+    "structure": {
+      "status": "PASS",
+      "findings": 0
+    },
+    "timestamps": {
+      "status": "PASS",
+      "findings": 0
+    },
+    "sampling_rate": {
+      "status": "PASS",
+      "findings": 1
+    },
+    "nan_inf": {
+      "status": "PASS",
+      "findings": 0
+    },
+    "dimensions": {
+      "status": "PASS",
+      "findings": 0
+    },
+    "units_and_limits": {
+      "status": "PASS",
+      "findings": 0
+    }
+  },
+  "findings": [
+    {
+      "check": "sampling_rate",
+      "severity": "info",
+      "message": "Measured 10.00 Hz (declared 10 Hz)",
+      "episode": null,
+      "details": {
+        "measured_hz": 10.000009536752259,
+        "declared_hz": 10,
+        "jitter": 3.200087297925681e-06
+      }
+    }
+  ]
+}
