@@ -1,0 +1,83 @@
+{
+  "validator_version": "0.1.0",
+  "generated_at": "2026-11-27T05:38:48+00:00",
+  "dataset": {
+    "source": "kaiserbuffle/so101_test",
+    "revision": "5653f25f955d42aea22de9d70d05acf0e50148f6",
+    "robot_type": "so101",
+    "fps": 30,
+    "frames": 1774,
+    "episodes": 2
+  },
+  "embodiment": {
+    "name": "so101",
+    "dof": 6,
+    "registry_file": "/mnt/d/robot-dataset-validator/src/rdv/registry/so101.yaml"
+  },
+  "summary": {
+    "status": "PASS",
+    "errors": 0,
+    "warnings": 0,
+    "infos": 2
+  },
+  "checks": {
+    "structure": {
+      "status": "PASS",
+      "findings": 0
+    },
+    "timestamps": {
+      "status": "PASS",
+      "findings": 0
+    },
+    "sampling_rate": {
+      "status": "PASS",
+      "findings": 1
+    },
+    "nan_inf": {
+      "status": "PASS",
+      "findings": 0
+    },
+    "dimensions": {
+      "status": "PASS",
+      "findings": 0
+    },
+    "units_and_limits": {
+      "status": "PASS",
+      "findings": 0
+    },
+    "action_state_consistency": {
+      "status": "PASS",
+      "findings": 0
+    },
+    "video_frames": {
+      "status": "PASS",
+      "findings": 1
+    }
+  },
+  "findings": [
+    {
+      "check": "sampling_rate",
+      "severity": "info",
+      "message": "Measured 30.00 Hz (declared 30 Hz)",
+      "episode": null,
+      "details": {
+        "measured_hz": 30.000028610256777,
+        "declared_hz": 30,
+        "jitter": 1.8740734625941794e-05
+      }
+    },
+    {
+      "check": "video_frames",
+      "severity": "info",
+      "message": "Video metadata frame counts match parquet data rows across 2 episodes",
+      "episode": null,
+      "details": {
+        "video_keys": [
+          "observation.images.wrist",
+          "observation.images.base"
+        ],
+        "episodes_checked": 2
+      }
+    }
+  ]
+}

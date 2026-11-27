@@ -78,7 +78,7 @@ def find_data_files(root: Path, info: dict) -> list[Path]:
     return sorted((root / "data").rglob("*.parquet"))
 
 
-def load(source: str | Path, revision: str | None = None) -> Dataset:
+def load(source: str | Path, revision: str | None = None, max_episodes: int | None = None) -> Dataset:
     """`source` is a local dataset folder or a Hub repo id such as 'lerobot/pusht'."""
     src = str(source)
     if Path(src).exists():
@@ -95,9 +95,28 @@ def load(source: str | Path, revision: str | None = None) -> Dataset:
     if not files:
         raise LoadError(f"No parquet files under {root / 'data'}")
 
+    try:
+        from tqdm import tqdm
+        file_iter = tqdm(files, desc=f"Loading {Path(src).name}", unit="file", leave=False) if len(files) > 1 else files
+    except ImportError:
+        file_iter = files
+
     parts = []
-    for f in files:
+    seen_episodes: set[int] = set()
+    for f in file_iter:
         cols = [c for c in WANTED_COLUMNS if c in pq.read_schema(f).names]
-        parts.append(pq.read_table(f, columns=cols).to_pandas())
-    frames = pd.concat(parts, ignore_index=True)
+        df_part = pq.read_table(f, columns=cols).to_pandas()
+        if max_episodes is not None and "episode_index" in df_part.columns:
+            part_eps = df_part["episode_index"].unique()
+            remaining_quota = max_episodes - len(seen_episodes)
+            allowed = set(part_eps[:remaining_quota]) | seen_episodes
+            df_part = df_part[df_part["episode_index"].isin(allowed)]
+            seen_episodes.update(df_part["episode_index"].unique())
+            parts.append(df_part)
+            if len(seen_episodes) >= max_episodes:
+                break
+        else:
+            parts.append(df_part)
+
+    frames = pd.concat(parts, ignore_index=True) if parts else pd.DataFrame(columns=WANTED_COLUMNS)
     return Dataset(root=root, source=src, revision=rev, info=info, frames=frames, data_files=files)

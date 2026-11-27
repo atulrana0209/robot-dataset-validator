@@ -49,13 +49,17 @@ def _vector(ds: Dataset, key: str) -> np.ndarray | None:
     if key not in ds.frames.columns:
         return None
     col = ds.frames[key].to_numpy()
-    try:
-        lens = {len(v) for v in col}
-    except TypeError:  # scalar column -> 1-D feature
+    if len(col) == 0:
+        return np.empty((0, 0), dtype=float)
+    if col.dtype != object:
         return np.asarray(col, dtype=float).reshape(-1, 1)
-    if len(lens) != 1:
+    try:
+        arr = np.asarray(col.tolist(), dtype=float)
+        if arr.ndim == 2:
+            return arr
         return None
-    return np.vstack(col).astype(float)
+    except (ValueError, TypeError):
+        return None
 
 
 def _joint_label(i: int, names: list[str] | None) -> str:
@@ -259,6 +263,158 @@ def check_units_and_limits(ds: Dataset, emb: Embodiment | None, cfg: Config) -> 
     return out
 
 
+def check_action_state_consistency(ds: Dataset, emb: Embodiment | None, cfg: Config) -> list[Finding]:
+    """Check action and observation.state consistency: magnitude mismatch and abnormal temporal lag.
+
+    Assumes position-controlled joints where action commands target joint positions.
+    Limits: For delta-action or velocity-controlled embodiments, action-state differences
+    are naturally expected; this check flags extreme deviations (> 1.5x physical joint range)
+    and severe reverse temporal lag (state leading action by > 5 frames with high correlation).
+    """
+    out: list[Finding] = []
+    if "observation.state" not in ds.frames.columns or "action" not in ds.frames.columns:
+        return out
+    if "episode_index" not in ds.frames.columns:
+        return out
+
+    S = _vector(ds, "observation.state")
+    A = _vector(ds, "action")
+    if S is None or A is None or S.shape != A.shape or S.shape[1] == 0:
+        return out
+
+    ep_col = ds.frames["episode_index"].to_numpy()
+    names = feature_names(ds.info, "action") or (emb.joint_names if emb else None)
+    dof = S.shape[1]
+
+    for ep, s, e in episode_slices(ep_col):
+        s_ep = S[s:e]
+        a_ep = A[s:e]
+        if len(s_ep) < 8:
+            continue
+
+        diff = np.abs(a_ep - s_ep)
+        max_diff = np.max(diff, axis=0)
+
+        if emb and len(emb.joints) == dof:
+            for j, joint in enumerate(emb.joints):
+                joint_span = joint.max - joint.min
+                if max_diff[j] > 1.5 * joint_span:
+                    out.append(Finding(
+                        "action_state_consistency", ERROR,
+                        f"Episode {ep}: action wildly out of range of state for joint '{_joint_label(j, names)}' "
+                        f"(max |action - state| = {max_diff[j]:.1f} vs range {joint_span:.1f} {joint.unit})",
+                        ep, details={"joint": _joint_label(j, names), "max_diff": float(max_diff[j]), "span": joint_span}
+                    ))
+        else:
+            s_std = np.std(s_ep, axis=0)
+            for j in range(dof):
+                if s_std[j] > 1e-3 and max_diff[j] > 20 * s_std[j]:
+                    out.append(Finding(
+                        "action_state_consistency", WARNING,
+                        f"Episode {ep}: action differs significantly from state for joint '{_joint_label(j, names)}' "
+                        f"(max |action - state| = {max_diff[j]:.2f}, state std = {s_std[j]:.2f})",
+                        ep, details={"joint": _joint_label(j, names), "max_diff": float(max_diff[j])}
+                    ))
+
+        # Check cross-correlation lag
+        for j in range(dof):
+            sj = s_ep[:, j] - np.mean(s_ep[:, j])
+            aj = a_ep[:, j] - np.mean(a_ep[:, j])
+            std_s = float(np.std(sj))
+            std_a = float(np.std(aj))
+            if std_s < 1e-2 or std_a < 1e-2:
+                continue
+
+            max_lag = min(15, len(s_ep) // 4)
+            if max_lag < 3:
+                continue
+            lags = np.arange(-max_lag, max_lag + 1)
+            corrs = []
+            for lag in lags:
+                if lag < 0:
+                    c = np.corrcoef(sj[:lag], aj[-lag:])[0, 1]
+                elif lag > 0:
+                    c = np.corrcoef(sj[lag:], aj[:-lag])[0, 1]
+                else:
+                    c = np.corrcoef(sj, aj)[0, 1]
+                corrs.append(0.0 if np.isnan(c) else float(c))
+
+            best_lag = int(lags[np.argmax(corrs)])
+            best_corr = float(np.max(corrs))
+
+            if best_corr > 0.6 and best_lag < -5:
+                out.append(Finding(
+                    "action_state_consistency", WARNING,
+                    f"Episode {ep}: abnormal action/state lag on joint '{_joint_label(j, names)}': "
+                    f"state leads action by {-best_lag} frames (corr={best_corr:.2f})",
+                    ep, details={"joint": _joint_label(j, names), "lag": best_lag, "correlation": best_corr}
+                ))
+    return out
+
+
+def check_video_frames(ds: Dataset, emb: Embodiment | None, cfg: Config) -> list[Finding]:
+    """Compare video frame counts per episode with tabular data rows from metadata."""
+    out: list[Finding] = []
+    features = ds.info.get("features", {})
+    video_keys = [k for k, v in features.items() if isinstance(v, dict) and v.get("dtype") == "video"]
+    if not video_keys:
+        return [Finding("video_frames", INFO, "No video features declared in dataset")]
+
+    if "episode_index" not in ds.frames.columns:
+        return out
+
+    ep_counts = ds.frames["episode_index"].value_counts().to_dict()
+
+    meta_lengths: dict[int, int] = {}
+    meta_ep_files = sorted((ds.root / "meta" / "episodes").rglob("*.parquet"))
+    if meta_ep_files:
+        try:
+            import pyarrow.parquet as pq
+            for mf in meta_ep_files:
+                table = pq.read_table(mf, columns=["episode_index", "length"])
+                df_meta = table.to_pandas()
+                for _, row in df_meta.iterrows():
+                    meta_lengths[int(row["episode_index"])] = int(row["length"])
+        except Exception:
+            pass
+
+    episodes_jsonl = ds.root / "meta" / "episodes.jsonl"
+    if not meta_lengths and episodes_jsonl.exists():
+        try:
+            import json
+            for line in episodes_jsonl.read_text().splitlines():
+                if line.strip():
+                    item = json.loads(line)
+                    if "episode_index" in item and "length" in item:
+                        meta_lengths[int(item["episode_index"])] = int(item["length"])
+        except Exception:
+            pass
+
+    if meta_lengths:
+        mismatches = 0
+        for ep, expected_len in meta_lengths.items():
+            if ep in ep_counts and ep_counts[ep] != expected_len:
+                mismatches += 1
+                out.append(Finding(
+                    "video_frames", ERROR,
+                    f"Episode {ep}: video metadata frame count ({expected_len}) != data rows ({ep_counts[ep]})",
+                    ep, details={"metadata_length": expected_len, "data_rows": ep_counts[ep]}
+                ))
+        if mismatches == 0:
+            out.append(Finding(
+                "video_frames", INFO,
+                f"Video metadata frame counts match parquet data rows across {len(meta_lengths)} episodes",
+                details={"video_keys": video_keys, "episodes_checked": len(meta_lengths)}
+            ))
+    else:
+        out.append(Finding(
+            "video_frames", INFO,
+            f"Video streams present ({video_keys}), metadata length cross-check skipped (no episode length table)"
+        ))
+
+    return out
+
+
 ALL_CHECKS: dict[str, Callable] = {
     "structure": check_structure,
     "timestamps": check_timestamps,
@@ -266,6 +422,8 @@ ALL_CHECKS: dict[str, Callable] = {
     "nan_inf": check_nan,
     "dimensions": check_dimensions,
     "units_and_limits": check_units_and_limits,
+    "action_state_consistency": check_action_state_consistency,
+    "video_frames": check_video_frames,
 }
 
 

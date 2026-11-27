@@ -1,0 +1,85 @@
+{
+  "validator_version": "0.1.0",
+  "generated_at": "2026-11-27T05:38:44+00:00",
+  "dataset": {
+    "source": "lerobot/aloha_static_coffee",
+    "revision": "b144896feb1f37398a862927b22cd3abdf005a6b",
+    "robot_type": "aloha",
+    "fps": 50,
+    "frames": 55000,
+    "episodes": 50
+  },
+  "embodiment": {
+    "name": "aloha",
+    "dof": 14,
+    "registry_file": "/mnt/d/robot-dataset-validator/src/rdv/registry/aloha.yaml"
+  },
+  "summary": {
+    "status": "PASS",
+    "errors": 0,
+    "warnings": 0,
+    "infos": 2
+  },
+  "checks": {
+    "structure": {
+      "status": "PASS",
+      "findings": 0
+    },
+    "timestamps": {
+      "status": "PASS",
+      "findings": 0
+    },
+    "sampling_rate": {
+      "status": "PASS",
+      "findings": 1
+    },
+    "nan_inf": {
+      "status": "PASS",
+      "findings": 0
+    },
+    "dimensions": {
+      "status": "PASS",
+      "findings": 0
+    },
+    "units_and_limits": {
+      "status": "PASS",
+      "findings": 0
+    },
+    "action_state_consistency": {
+      "status": "PASS",
+      "findings": 0
+    },
+    "video_frames": {
+      "status": "PASS",
+      "findings": 1
+    }
+  },
+  "findings": [
+    {
+      "check": "sampling_rate",
+      "severity": "info",
+      "message": "Measured 50.00 Hz (declared 50 Hz)",
+      "episode": null,
+      "details": {
+        "measured_hz": 50.000047683761295,
+        "declared_hz": 50,
+        "jitter": 2.5770519486030567e-05
+      }
+    },
+    {
+      "check": "video_frames",
+      "severity": "info",
+      "message": "Video metadata frame counts match parquet data rows across 50 episodes",
+      "episode": null,
+      "details": {
+        "video_keys": [
+          "observation.images.cam_high",
+          "observation.images.cam_left_wrist",
+          "observation.images.cam_low",
+          "observation.images.cam_right_wrist"
+        ],
+        "episodes_checked": 50
+      }
+    }
+  ]
+}

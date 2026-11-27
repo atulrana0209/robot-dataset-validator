@@ -124,3 +124,43 @@ def test_small_movement_gripper_not_flagged_as_radians_when_arm_is_deg(tmp_path)
     res = run(root)
     # Gripper should not be warned as RADIANS because the vector is already confirmed to be degrees
     assert not any("RADIANS" in f.message for f in warnings(res, "units_and_limits"))
+
+
+def test_action_state_consistency_flags_wild_deviation(clean):
+    def corrupt_action(df):
+        actions = [list(v) for v in df["action"]]
+        actions[10][0] = 9999.0  # wild spike far beyond joint span
+        df["action"] = actions
+    rewrite(clean, corrupt_action)
+    res = run(clean)
+    errs = errors(res, "action_state_consistency")
+    assert errs and any("wildly out of range" in f.message for f in errs)
+
+
+def test_action_state_consistency_flags_abnormal_lag(clean):
+    # Shift state so it severely leads action by 8 frames
+    def shift_state(df):
+        states = [list(v) for v in df["observation.state"]]
+        # Roll states backward so state occurs earlier
+        shifted = states[8:] + states[:8]
+        df["observation.state"] = shifted
+    rewrite(clean, shift_state)
+    res = run(clean)
+    w = warnings(res, "action_state_consistency")
+    assert any("abnormal action/state lag" in f.message for f in w)
+
+
+def test_video_frames_metadata_mismatch_detected(tmp_path):
+    root = make_dataset(tmp_path / "vids")
+    # Add video feature
+    info_path = root / "meta" / "info.json"
+    import json
+    info = json.loads(info_path.read_text())
+    info["features"]["observation.images.wrist"] = {"dtype": "video"}
+    info_path.write_text(json.dumps(info))
+    # Write meta/episodes.jsonl with mismatched length
+    episodes_meta = root / "meta" / "episodes.jsonl"
+    episodes_meta.write_text('{"episode_index": 0, "length": 999}\n{"episode_index": 1, "length": 60}\n')
+    res = run(root)
+    errs = errors(res, "video_frames")
+    assert any("metadata frame count (999) != data rows (60)" in f.message for f in errs)

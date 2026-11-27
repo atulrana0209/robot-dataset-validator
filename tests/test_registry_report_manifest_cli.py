@@ -88,3 +88,24 @@ def test_cli_autodetects_embodiment_from_source_name(tmp_path):
     assert main(["validate", str(root), "--out", str(out)]) == 0
     report = json.loads((out / "report.json").read_text())
     assert report["embodiment"]["name"] == "pusht"
+
+
+def test_max_episodes_option(tmp_path):
+    root = make_dataset(tmp_path / "multi_ep", episodes=5, length=20)
+    ds = load(root, max_episodes=2)
+    assert ds.frames["episode_index"].nunique() == 2
+    assert len(ds.frames) == 40
+
+
+def test_cli_multi_dataset_generates_summary_md(tmp_path):
+    d1 = make_dataset(tmp_path / "d1", episodes=2)
+    d2 = make_dataset(tmp_path / "d2", episodes=3)
+    out = tmp_path / "combined_out"
+    assert main(["validate", str(d1), str(d2), "--out", str(out)]) == 0
+    summary_path = out / "summary.md"
+    assert summary_path.exists()
+    content = summary_path.read_text()
+    assert "# Dataset Validation Summary" in content
+    assert "d1" in content and "d2" in content
+    assert (out / "d1" / "report.html").exists()
+    assert (out / "d2" / "report.html").exists()
